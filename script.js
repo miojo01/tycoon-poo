@@ -45,7 +45,10 @@ class BankAccount {
 }
 
 class Product {
+  static NextId = 1;
+
   constructor(productName, price, quantity){
+    this.id = Product.NextId++; //A cada objeto instanciado incrementa +1 ao novo id do próprio.
     this.productName = productName;
     this.price = price;
     this.quantity = quantity;
@@ -84,8 +87,28 @@ class Stock {
     this.products = []
   }
 
-  addProduct(product){ //product = (productName, price, quantity)
-    
+  addProduct(product){ //product = (id oculto, productName, price, quantity)
+    const existingProduct = this.products.find(p => p.id === product.id);
+
+    if (existingProduct) {
+      existingProduct.quantity += product.quantity;
+    }
+    else {
+      this.products.push(product);
+    }
+  }
+
+  listStock(){
+    console.log("---------------- Stock ----------------")
+    this.products.forEach((p) => {
+      console.log(`ID: ${p.id} | ${p.productName} | Qtd: ${p.quantity} | Preço: R$${p.price}`);
+    });
+  }
+}
+
+class Market {
+  constructor(){
+
   }
 }
 

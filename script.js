@@ -107,8 +107,24 @@ class Stock {
 }
 
 class Market {
-  constructor(){
+  constructor(jsonDataProducts){
+    const dataProducts = require('./products.json');
 
+    this.offers = dataProducts.map(item => {
+      return new Product(
+        item.productName,
+        item.price,
+        item.quantity = 100
+      );
+    });
+  }
+
+  updatePrices(){
+    this.offers.forEach((item, index) => {
+      let price = item.price
+      let percentage = Math.random() * 0.2 - 0.1
+      //Falta terminar aqui
+    });
   }
 }
 

@@ -1,0 +1,5 @@
+[
+  { "productName": "Trigo", "price": 5, "quantity": 100 },
+  { "productName": "Milho", "price": 10, "quantity": 100 },
+  { "productName": "Leite de Vaca", "price": 20, "quantity": 50 }
+]
